@@ -1,0 +1,144 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Kontaktformular for vassaklor.se
+Parameters:
+  Alias: { Type: String, Description: Adress pa domanen som mejlet ar stallt till }
+  Till: { Type: String, NoEcho: true, Description: Brevlada dar mejlet hamnar }
+  Studsar: { Type: String, NoEcho: true, Description: Adress for studsar (verifierad i SES) }
+  StudsDoman: { Type: String, Description: Doman i SES for studsadressen }
+  Avsandare: { Type: String, Default: formular@vassaklor.se }
+  Ursprung: { Type: CommaDelimitedList, Default: "https://vassaklor.se,https://www.vassaklor.se" }
+Resources:
+  Raknare:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: id, AttributeType: S }]
+      KeySchema: [{ AttributeName: id, KeyType: HASH }]
+      TimeToLiveSpecification: { AttributeName: slut, Enabled: true }
+  Logg:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: /aws/lambda/vassaklor-kontakt, RetentionInDays: 30 }
+  Roll:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{ Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: "sts:AssumeRole" }]
+      Policies:
+        - PolicyName: kontakt
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - { Effect: Allow, Action: "dynamodb:UpdateItem", Resource: !GetAtt Raknare.Arn }
+              - { Effect: Allow, Action: ["logs:CreateLogStream", "logs:PutLogEvents"], Resource: !GetAtt Logg.Arn }
+              - Effect: Allow
+                Action: ["ses:SendEmail", "ses:SendRawEmail"]
+                Resource:
+                  - !Sub "arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/vassaklor.se"
+                  - !Sub "arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/${StudsDoman}"
+                Condition: { StringEquals: { "ses:FromAddress": !Ref Avsandare } }
+  Funktion:
+    Type: AWS::Lambda::Function
+    DependsOn: Logg
+    Properties:
+      FunctionName: vassaklor-kontakt
+      Runtime: python3.13
+      Handler: index.lambda_handler
+      Role: !GetAtt Roll.Arn
+      Timeout: 15
+      MemorySize: 256
+      ReservedConcurrentExecutions: 3
+      Environment:
+        Variables:
+          ALIAS: !Ref Alias
+          TILL: !Ref Till
+          STUDSAR: !Ref Studsar
+          AVSANDARE: !Ref Avsandare
+          TABELL: !Ref Raknare
+          URSPRUNG: !Join [",", !Ref Ursprung]
+      Code:
+        ZipFile: |
+          import base64, hashlib, json, os, re, time
+          from email.headerregistry import Address
+          from email.message import EmailMessage
+          from urllib.parse import parse_qs
+          import boto3
+          E = os.environ
+          URSPRUNG = E['URSPRUNG'].split(',')
+          ses = boto3.client('sesv2')
+          db = boto3.client('dynamodb')
+          ADR = re.compile(r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}")
+
+          def for_manga(nyckel, max_antal, sek):
+              nu = int(time.time())
+              r = db.update_item(TableName=E['TABELL'], Key={'id': {'S': f'{nyckel}#{nu // sek}'}},
+                  UpdateExpression='ADD antal :ett SET slut = :s', ReturnValues='UPDATED_NEW',
+                  ExpressionAttributeValues={':ett': {'N': '1'}, ':s': {'N': str(nu + 2 * sek)}})
+              return int(r['Attributes']['antal']['N']) > max_antal
+
+          def hantera(e):
+              h = e.get('headers', {})
+              if e['requestContext']['http']['method'] != 'POST':
+                  return 405, 'Fel anrop.'
+              if h.get('origin', URSPRUNG[0]) not in URSPRUNG:
+                  return 403, 'Fel anrop.'
+              b = e.get('body') or ''
+              b = base64.b64decode(b) if e.get('isBase64Encoded') else b.encode()
+              if len(b) > 60000:
+                  return 413, 'Meddelandet är för långt.'
+              f = {k: v[0].strip() for k, v in parse_qs(b.decode('utf-8', 'replace'), max_num_fields=10).items()}
+              if f.get('webbplats'):
+                  print('fälla')
+                  return 200, 'ok'
+              rad = lambda k: re.sub(r'[\x00-\x1f\x7f<>"]+', ' ', f.get(k, '')).strip()
+              namn, rubrik = rad('namn'), rad('rubrik')
+              epost, text = f.get('epost', ''), f.get('meddelande', '').replace('\r\n', '\n')
+              if not 0 < len(namn) <= 100:
+                  return 400, 'Skriv ditt namn.'
+              if len(epost) > 200 or not ADR.fullmatch(epost):
+                  return 400, 'Kontrollera att e-postadressen är rätt.'
+              if not 0 < len(rubrik) <= 120:
+                  return 400, 'Skriv en rubrik.'
+              if not 5 <= len(text) <= 5000:
+                  return 400, 'Skriv ett meddelande på högst 5 000 tecken.'
+              ip = hashlib.sha256((E['TABELL'] + e['requestContext']['http']['sourceIp']).encode()).hexdigest()[:24]
+              if for_manga(ip, 5, 3600) or for_manga('alla', 100, 86400):
+                  print('spärr')
+                  return 429, 'Det har kommit för många meddelanden. Försök igen senare.'
+              m = EmailMessage()
+              m['From'] = Address(namn, addr_spec=E['AVSANDARE'])
+              m['Reply-To'] = Address(namn, addr_spec=epost)
+              m['To'] = E['ALIAS']
+              # Namnet med i ämnet, annars slår Gmail ihop olika avsändare till en tråd
+              m['Subject'] = f'{rubrik} ({namn})'
+              m.set_content(f'{text}\n\n--\n{namn}, {epost}\nSkickat med kontaktformuläret på vassaklor.se\n')
+              ses.send_email(Destination={'ToAddresses': [E['TILL']]}, FeedbackForwardingEmailAddress=E['STUDSAR'],
+                  Content={'Raw': {'Data': m.as_bytes()}})
+              print('skickat')
+              return 200, 'ok'
+
+          def lambda_handler(e, _):
+              try:
+                  kod, svar = hantera(e)
+              except Exception as x:
+                  print('fel:', type(x).__name__, getattr(x, 'response', {}).get('Error', {}).get('Code', ''))
+                  kod, svar = 500, 'Något gick fel. Försök igen om en stund.'
+              if 'json' in e.get('headers', {}).get('accept', ''):
+                  return {'statusCode': kod, 'headers': {'content-type': 'application/json'}, 'body': json.dumps({'svar': svar})}
+              if kod == 200:
+                  return {'statusCode': 303, 'headers': {'location': URSPRUNG[0] + '/tack.html'}, 'body': ''}
+              return {'statusCode': kod, 'headers': {'content-type': 'text/plain; charset=utf-8'}, 'body': svar}
+  Adress:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !Ref Funktion
+      AuthType: NONE
+      Cors: { AllowOrigins: !Ref Ursprung, AllowMethods: [POST], AllowHeaders: [accept, content-type], MaxAge: 3600 }
+  LovUrl:
+    Type: AWS::Lambda::Permission
+    Properties: { FunctionName: !Ref Funktion, Action: "lambda:InvokeFunctionUrl", Principal: "*", FunctionUrlAuthType: NONE }
+  LovAnrop:
+    Type: AWS::Lambda::Permission
+    Properties: { FunctionName: !Ref Funktion, Action: "lambda:InvokeFunction", Principal: "*", InvokedViaFunctionUrl: true }
+Outputs:
+  Url: { Value: !GetAtt Adress.FunctionUrl }

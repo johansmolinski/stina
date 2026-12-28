@@ -233,3 +233,17 @@ h3 .status { display: inline-block; vertical-align: 0.35em; font: 600 0.85rem sy
     @view-transition { navigation: none; }
     *, *::before, *::after { transition: none !important; }
 }
+
+/* Kontaktformulär */
+.formular { display: grid; gap: 0.4rem; margin-block: 2rem; }
+.formular label { font-weight: 600; margin-top: 0.8rem; }
+.formular input, .formular textarea { font: inherit; color: inherit; width: 100%; box-sizing: border-box; background: #fff; border: 1px solid var(--dov); border-radius: var(--runt); padding: 0.7rem 0.9rem; }
+.formular textarea { resize: vertical; }
+.formular .btn { justify-self: start; font: inherit; font-weight: 600; cursor: pointer; margin-top: 0.6rem; }
+.formular .btn:disabled { opacity: 0.6; cursor: wait; }
+.formular .falla { position: absolute; left: -999rem; }
+.formular .finstilt { font-size: 0.9rem; color: var(--dov); margin: 0.6rem 0 0; }
+.formular .svar { margin: 0.8rem 0 0; font-weight: 600; }
+.formular .svar:empty { display: none; }
+.svar-ok { color: hsl(140 55% 25%); }
+.svar-fel { color: hsl(5 70% 38%); }

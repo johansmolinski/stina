@@ -1,0 +1,18 @@
+<form class="formular" action="{{ site.formular }}" method="post" accept-charset="utf-8">
+    <label for="namn">Namn</label>
+    <input id="namn" name="namn" type="text" autocomplete="name" maxlength="100" required>
+    <label for="epost">E-post</label>
+    <input id="epost" name="epost" type="email" autocomplete="email" maxlength="200" required>
+    <label for="rubrik">Rubrik</label>
+    <input id="rubrik" name="rubrik" type="text" autocomplete="off" maxlength="120" required>
+    <label for="meddelande">Meddelande</label>
+    <textarea id="meddelande" name="meddelande" rows="7" minlength="5" maxlength="5000" required></textarea>
+    <div class="falla" aria-hidden="true">
+        <label for="webbplats">Lämna tomt</label>
+        <input id="webbplats" name="webbplats" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <p class="finstilt">Vi använder dina uppgifter bara för att svara dig.</p>
+    <button class="btn" type="submit">Skicka</button>
+    <p class="svar" role="status"></p>
+</form>
+<script src="{{ '/assets/js/formular.js' | relative_url }}" defer></script>

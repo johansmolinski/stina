@@ -9,9 +9,9 @@ foto_stil: lyft
 ---
 <p class="laget">{{ site.laget }}</p>
 
-Är du intresserad av en framtida kull? Mejla oss och berätta lite om dig: vilka som bor hemma, om du har andra djur och hur vardagen skulle se ut för en kattunge.
+Är du intresserad av en framtida kull? Skriv till oss och berätta lite om dig: vilka som bor hemma, om du har andra djur och hur vardagen skulle se ut för en kattunge.
 
-<a href="mailto:{{ site.email }}" class="btn">Mejla oss</a>
+<a href="/contact.html" class="btn">Skriv till oss</a>
 
 ## Innan du bestämmer dig
 

@@ -4,7 +4,7 @@ description: Liten registrerad Maine Coon-uppfödning i Södertälje. Friska, tr
 # Visas på startsidan, Kattungar, Köpa och Kontakt. Ändra här när läget ändras.
 laget: "Just nu har vi inga kattungar till salu."
 baseurl: "" # Leave empty for localhost
-email: "info@vassaklor.se"
+formular: "https://s7oaidryq3hl2w3yg32xs55e5e0tfvxb.lambda-url.eu-north-1.on.aws/" # Kontaktformulärets backend, se backend/kontakt.yaml
 url: "https://vassaklor.se" # Set production URL (override or leave empty for localhost)
 # Site images / social preview
 logo: "/assets/images/vassaklor-logo2-bow.svg"
@@ -18,6 +18,7 @@ include:
   - assets
 exclude:
   - bin
+  - backend
   - vendor
   - node_modules
   - Gemfile

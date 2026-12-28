@@ -72,3 +72,15 @@ This repository includes a `CNAME` and appears intended for GitHub Pages. Common
 This repo does not include a license file. Add one if you plan to share or accept contributions.
 
 Questions or follow-ups: open an issue or ask in this repo.
+
+## Kontaktformuläret
+
+Formuläret (`_includes/formular.html`) skickar till en Lambda i AWS, `eu-north-1`. Koden ligger i `backend/kontakt.yaml` och publiceras inte på sajten. Adressen till den står som `formular` i `_config.yml`.
+
+```bash
+python3 backend/prov.py   # provkör koden utan AWS
+aws cloudformation deploy --region eu-north-1 --stack-name vassaklor-kontakt \
+  --template-file backend/kontakt.yaml --capabilities CAPABILITY_IAM
+```
+
+Mottagaren är en parameter i stacken och ska inte skrivas i repot, som är publikt. Tidigare parametervärden behålls när man kör kommandot ovan.
