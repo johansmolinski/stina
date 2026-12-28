@@ -9,8 +9,8 @@
   omslag: kittens-03/kitten-34
   kort: "Lisa, Paula och Ramsy, födda 4 januari 2026."
   text:
-    - "Vår tredje kull föddes 4 januari 2026. Lisa, Paula och Ramsy – två tjejer och en kille – är alla sålda."
-    - "Kattungarna har två syskon till, som vi har valt att behålla. SE*Vassa klor föder upp Maine Coon och alla ungarna vi säljer ska ha utseende och beteende rasen är känd för. De två ungarna är världens härligaste, men har individuella variationer som man inte letar efter hos just den rasen."
+    - "Fem kattungar föddes 4 januari 2026: Lisa, Paula, Ramsy och två syskon. Ingen av dem är till salu."
+    - "Det här är Stinas och Stures första kull tillsammans, och vår första kull där både mor och far bor hos oss."
   kattungar:
     - namn: Lisa
       stamnamn: "SE*Vassa klor Lisa"
@@ -93,10 +93,10 @@
   omslag: kittens-02/atari-21
   kort: "Atari, som nu bor hos sin familj i Tibro."
   text:
-    - "Vår andra kull bestod av en kattunge. Han har nu flyttat till sin nya kärleksfulla familj i Tibro."
+    - "Sommaren 2025 kom Atari, ensam i sin kull. Nu bor han hos sin familj i Tibro."
   kattungar:
     - namn: Atari
-      stamnamn: "SE*Vassa Klor Atari"
+      stamnamn: "SE*Vassa klor Atari"
       stamtavla: https://findus.sverak.se/Stambok/Visa/584506
       bild: kittens-02/atari-12
   foraldrar:
@@ -135,14 +135,14 @@
       text: "Varför ska man tvättas när man har som roligast?!"
     - fil: kittens-02/jacon-02
       titel: "Jacon, pappa till Atari"
-      text: "Bilden tagen hemma hos Jacon i Norrköping. Han bor alltså inte hemma hos oss."
+      text: "Bilden är tagen hemma hos Jacon i Norrköping. Han bor inte hos oss."
     - fil: kittens-02/jacon-01
       titel: "Jacon"
     - fil: kittens-02/jacon-03
       titel: "Jacon"
     - fil: kittens-02/sture-01
       titel: "Sture"
-      text: "8 månader unga Sture har lärt ut sina tricks till Atari."
+      text: "Sture, 8 månader, har lärt Atari sina tricks."
     - fil: kittens-02/atari-12
       alt: "Atari"
     - fil: kittens-02/atari-13
@@ -181,7 +181,7 @@
   omslag: kittens-01/kitten-17
   kort: "Bröderna Vivaldi, Chopin och Bach."
   text:
-    - "Vår första kull: bröderna Vivaldi, Chopin och Bach."
+    - "Vår allra första kull kom i oktober 2024: bröderna Vivaldi, Chopin och Bach."
   kattungar:
     - namn: Vivaldi
       stamnamn: "SE*Vassa klor Vivaldi"

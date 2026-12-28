@@ -1,31 +1,35 @@
 ---
 layout: page
 title: "Maine Coon – den stora, kärleksfulla jätten"
+description: Om rasen Maine Coon. Storlek, temperament, pälsvård och hälsa.
 permalink: /maine-coon.html
 rubrik: Den stora, kärleksfulla jätten
 foto: kittens-01/kitten-13
 foto_stil: spegel
 ---
+Maine Coon är en av världens största tamkattraser, känd för sitt imponerande utseende och sitt vänliga temperament. Rasen kommer från delstaten Maine i nordöstra USA, och den täta pälsen, de stora pälsklädda tassarna och den långa yviga svansen passar klimatet där.
 
-Maine Coon är en av världens största tamkattraser, känd för sitt imponerande utseende och sitt vänliga temperament. Med sina långa, yviga svansar, stora öron – ofta med tofsar – och sin halvlånga päls med tät underull och längre täckhår är de både ståtliga och charmiga. Pälsen är anpassad för att skydda mot kyla och fukt, något som speglar rasens ursprung i det hårda klimatet i nordöstra USA.
+## Storlek
+
+En fullvuxen hane väger oftast 6–8 kilo och en hona 4–6 kilo. Med all päls ser de ännu större ut. Rasen utvecklas långsamt och det kan ta flera år innan katten är färdigvuxen.
 
 ## Temperament
 
-Trots sitt mäktiga utseende är Maine Coon en mild och kärleksfull katt. De är ofta sociala och tycker om att vara nära sina människor, men utan att vara påträngande. Deras nyfikna och lekfulla personlighet gör dem till underbara följeslagare – särskilt i familjer med barn eller andra djur.
+Trots sitt mäktiga utseende är Maine Coon en mild och kärleksfull katt. De är sällskapliga och vill gärna vara nära sina människor, och passar ofta bra i familjer med barn eller andra djur.
+
+De är också nyfikna och lär sig snabbt. Många plaskar gärna i vatten, och en del listar ut hur man öppnar dörrar. Rasen är känd för sitt mjuka kvitter, som ofta hörs i stället för ett vanligt jamande.
 
 <div class="par">
 <figure>{% include bild.html fil="kittens-01/kitten-7" alt="Stina" sizes="(min-width: 48rem) 32rem, 100vw" %}</figure>
 <figure>{% include bild.html fil="kittens-02/jacon-02" alt="Jacon, far till våra två första kullar" sizes="(min-width: 48rem) 32rem, 100vw" %}</figure>
 </div>
 
-## Intelligens
-
-En av de mest fascinerande egenskaperna hos Maine Coon är deras intelligens. De lär sig snabbt nya trick och uppskattar interaktiva leksaker som stimulerar både kropp och sinne. Många är också pratglada och kommunicerar med mjuka kvitter eller ”pratande” ljud som är unika för rasen.
-
 ## Skötsel
 
-Maine Coons behöver regelbunden pälsvård, särskilt under fällningsperioder, men deras päls är förhållandevis lättskött och tovar sig mer sällan än hos många andra långhåriga raser. De är anpassningsbara och trivs lika bra i en lägenhet som i ett hus med trädgård, så länge de får tillräckligt med stimulans och kärlek.
+Pälsen är halvlång och silkig med mjuk underull, men tovar sig inte särskilt mycket. Det räcker oftast att kamma igenom den en gång i veckan, lite oftare när katten fäller. En Maine Coon trivs i både lägenhet och hus, så länge den får sällskap, lek och något att klättra på.
 
-Om du söker en lojal, tillgiven och fascinerande katt som snabbt blir en självklar del av familjen, är Maine Coon ett utmärkt val! Hos oss växer alla kattungar upp med omtanke och kärlek för att få den bästa möjliga starten i livet.
+## Hälsa
 
-Läs mer om [Maine Coon på SVERAKs hemsida](https://www.sverak.se/for-kattagare/raskatt/kattraser/maine-coon/)!
+HCM är den vanligaste hjärtsjukdomen hos katt och förekommer även hos Maine Coon. Den är ärftlig, och därför har SVERAK ett frivilligt hälsoprogram för rasen med ultraljud och DNA-test. Många uppfödare testar också för höftledsdysplasi (HD). Fråga alltid uppfödaren hur föräldrarna är testade. [Så gör vi](/om-oss.html).
+
+Läs mer om [Maine Coon hos SVERAK](https://www.sverak.se/for-kattagare/raskatt/kattraser/maine-coon/).
