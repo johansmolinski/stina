@@ -1,0 +1,255 @@
+# Alla kullar, nyaste först. Startsidan, Kattungar och varje kullsida byggs härifrån.
+# Ny kull: 1) lägg bilderna i assets/images/kittens-NN/ och kör bin/bilder.sh
+#          2) kopiera ett block här   3) kopiera kittens-03.md och byt kull-id, titel och adress
+# Bilder anges utan filändelse. status, bild, titel och text kan utelämnas.
+
+- id: kull-3
+  titel: Tredje kullen
+  ar: 2026
+  omslag: kittens-03/kitten-34
+  kort: "Lisa, Paula och Ramsy, födda 4 januari 2026."
+  text:
+    - "Vår tredje kull föddes 4 januari 2026. Lisa, Paula och Ramsy – två tjejer och en kille – är alla tingade."
+    - "Kattungarna har två syskon till, som vi har valt att behålla. SE*Vassa klor föder upp Maine Coon och alla ungarna vi säljer ska ha utseende och beteende rasen är känd för. De två ungarna är världens härligaste, men har individuella variationer som man inte letar efter hos just den rasen."
+  kattungar:
+    - namn: Lisa
+      stamnamn: "SE*Vassa klor Lisa"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/591627
+      status: Tingad
+      bild: kittens-03/kitten-08
+    - namn: Paula
+      stamnamn: "SE*Vassa klor Paula"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/591628
+      status: Tingad
+      bild: kittens-03/kitten-27
+    - namn: Ramsy
+      stamnamn: "SE*Vassa klor Ramsy"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/591625
+      status: Tingad
+      bild: kittens-03/kitten-03
+  foraldrar:
+    - namn: Stina
+      roll: Mor
+      stamnamn: "SE*RockMi Teeling"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/539053
+      bild: kittens-03/kitten-17
+    - namn: Sture
+      roll: Far
+      stamnamn: "SE*Hilbig'sTrazzel Winx Riven"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/576631
+      bild: kittens-02/sture-01
+  bilder:
+    - fil: kittens-03/kitten-17
+      titel: "Mor Stina"
+    - fil: kittens-02/sture-01
+      titel: "Far Sture"
+    - fil: kittens-03/kitten-08
+      titel: "Lisa"
+    - fil: kittens-03/kitten-27
+      titel: "Paula"
+    - fil: kittens-03/kitten-03
+      titel: "Ramsy"
+    - fil: kittens-03/kitten-05
+      titel: "Paula"
+    - fil: kittens-03/kitten-06
+      titel: "Lisa"
+    - fil: kittens-03/kitten-07
+      titel: "Lisa"
+    - fil: kittens-03/kitten-09
+      titel: "Stina"
+      text: "Kullens stolta mor"
+    - fil: kittens-03/kitten-10
+      titel: "Stina"
+    - fil: kittens-03/kitten-16
+      titel: "Stina"
+      text: "Beskådar klättrande ungar"
+    - fil: kittens-03/kitten-17
+      titel: "Stina"
+    - fil: kittens-03/kitten-24
+      titel: "Paula"
+    - fil: kittens-03/kitten-28
+      titel: "Paula"
+      text: "Le fint, sa jag!"
+    - fil: kittens-03/kitten-33
+      titel: "Paula och Lisa"
+      text: "Mer än bara päls! Även om det inte ser så ut"
+    - fil: kittens-03/kitten-34
+      titel: "Lisa och Paula"
+    - fil: kittens-03/kitten-35
+      titel: "Ramsy"
+      text: "Nyvaken"
+    - fil: kittens-03/kitten-36
+      titel: "Ramsy"
+      text: "Fortfarande nyvaken"
+    - fil: kittens-03/kitten-37
+      titel: "Ramsy"
+      text: "Och Paula som försöker väcka"
+    - fil: kittens-03/kitten-38
+      titel: "Ramsy och Paula"
+
+- id: kull-2
+  titel: Andra kullen
+  ar: 2025
+  omslag: kittens-02/atari-21
+  kort: "Atari, som nu bor hos sin familj i Tibro."
+  text:
+    - "Vår andra kull bestod av en kattunge. Han har nu flyttat till sin nya kärleksfulla familj i Tibro."
+  kattungar:
+    - namn: Atari
+      stamnamn: "SE*Vassa Klor Atari"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/584506
+      bild: kittens-02/atari-12
+  foraldrar:
+    - namn: Stina
+      roll: Mor
+      stamnamn: "SE*RockMi Teeling"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/539053
+      bild: kittens-03/kitten-17
+    - namn: Jacon
+      roll: Far
+      stamnamn: "Quiet Jacon off Afelio"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/558104
+      bild: kittens-02/jacon-03
+  bilder:
+    - fil: kittens-02/atari-02
+      alt: "Atari"
+    - fil: kittens-02/atari-03
+      alt: "Atari"
+    - fil: kittens-02/atari-04
+      alt: "Atari"
+    - fil: kittens-02/atari-05
+      alt: "Atari"
+    - fil: kittens-02/atari-06
+      alt: "Atari"
+    - fil: kittens-02/atari-07
+      alt: "Atari"
+    - fil: kittens-02/atari-08
+      alt: "Atari"
+    - fil: kittens-02/atari-10
+      alt: "Atari"
+    - fil: kittens-02/stina-01
+      titel: "Stina, mamma till Atari"
+      text: "Världens stoltaste mamma!"
+    - fil: kittens-02/atari-01
+      titel: "Stina och Atari"
+      text: "Varför ska man tvättas när man har som roligast?!"
+    - fil: kittens-02/jacon-02
+      titel: "Jacon, pappa till Atari"
+      text: "Bilden tagen hemma hos Jacon i Norrköping. Han bor alltså inte hemma hos oss."
+    - fil: kittens-02/jacon-01
+      titel: "Jacon"
+    - fil: kittens-02/jacon-03
+      titel: "Jacon"
+    - fil: kittens-02/sture-01
+      titel: "Sture"
+      text: "8 månader unga Sture har lärt ut sina tricks till Atari."
+    - fil: kittens-02/atari-12
+      alt: "Atari"
+    - fil: kittens-02/atari-13
+      alt: "Atari"
+    - fil: kittens-02/atari-14
+      text: "Atari trimmar sina klor och Sture ser till att det går rätt till."
+      alt: "Atari"
+    - fil: kittens-02/atari-15
+      alt: "Atari"
+    - fil: kittens-02/atari-16
+      alt: "Atari"
+    - fil: kittens-02/atari-17
+      alt: "Atari"
+    - fil: kittens-02/atari-18
+      alt: "Atari"
+    - fil: kittens-02/atari-19
+      alt: "Atari"
+    - fil: kittens-02/atari-20
+      alt: "Atari"
+    - fil: kittens-02/atari-21
+      alt: "Atari"
+    - fil: kittens-02/atari-22
+      alt: "Atari"
+    - fil: kittens-02/atari-23
+      alt: "Atari"
+    - fil: kittens-02/atari-24
+      alt: "Atari"
+    - fil: kittens-02/atari-25
+      alt: "Atari"
+    - fil: kittens-02/atari-26
+      alt: "Atari"
+
+- id: kull-1
+  titel: Första kullen
+  ar: 2024
+  omslag: kittens-01/kitten-17
+  kort: "Bröderna Vivaldi, Chopin och Bach."
+  text:
+    - "Vår första kull: bröderna Vivaldi, Chopin och Bach."
+  kattungar:
+    - namn: Vivaldi
+      stamnamn: "SE*Vassa klor Vivaldi"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/571984
+    - namn: Chopin
+      stamnamn: "SE*Vassa klor Chopin"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/571982
+    - namn: Bach
+      stamnamn: "SE*Vassa klor Bach"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/571983
+  foraldrar:
+    - namn: Stina
+      roll: Mor
+      stamnamn: "SE*RockMi Teeling"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/539053
+      bild: kittens-03/kitten-17
+    - namn: Jacon
+      roll: Far
+      stamnamn: "Quiet Jacon off Afelio"
+      stamtavla: https://findus.sverak.se/Stambok/Visa/558104
+      bild: kittens-02/jacon-03
+  bilder:
+    - fil: kittens-01/kitten-1
+      titel: "Julfotografering"
+    - fil: kittens-01/kitten-2
+      titel: "Bach, Chopin och Vivaldi"
+    - fil: kittens-01/kitten-3
+      titel: "Vivaldi och Bach"
+      text: "och Chopin sover där bakom"
+    - fil: kittens-01/kitten-4
+      titel: "Brödraskap"
+      text: "Vivaldi håller en varm tass om brorsan"
+    - fil: kittens-01/kitten-5
+      titel: "Mer brödraskap"
+      text: "Bach tvättar brorsan"
+    - fil: kittens-01/kitten-6
+      alt: "Ännu mer brödraskap"
+    - fil: kittens-01/kitten-7
+      titel: "Stina"
+      text: "Kullens förtjusande mor"
+    - fil: kittens-01/kitten-8
+      titel: "Jaktträning"
+      text: "av intensivaste slag"
+    - fil: kittens-01/kitten-9
+      titel: "Chopin"
+      text: "Säg omelett!"
+    - fil: kittens-01/kitten-10
+      titel: "Chopin"
+      text: "Se upp för stupet"
+    - fil: kittens-01/kitten-11
+      titel: "Vivaldi"
+      text: "Det kliar i tänderna när man ser en mus, även om det är en leksak"
+    - fil: kittens-01/kitten-12
+      titel: "Mera jaktträning"
+    - fil: kittens-01/kitten-13
+      titel: "Stina"
+    - fil: kittens-01/kitten-14
+      titel: "Titta på kameran och le!"
+      text: "Ja, det gäller även Bach och Chopin"
+    - fil: kittens-01/kitten-15
+      titel: "Full fart"
+      text: "Chopin är igång"
+    - fil: kittens-01/kitten-16
+      titel: "Trötta katter"
+      text: "Bach och Vivaldi ska ta en tupplur"
+    - fil: kittens-01/kitten-17
+      titel: "Här är kameran!"
+      text: "Men det går ju att titta på roligare saker också"
+    - fil: kittens-01/kitten-18
+      titel: "Ett till försök"
+      text: "Och fler lär behövas"

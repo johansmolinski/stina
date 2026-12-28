@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{% assign kull = site.data.kullar | where: "id", page.kull | first %}
+<article>
+    <header class="sidhuvud bredd">
+        <p class="tillbaka"><a href="/kattungar.html">Alla kullar</a></p>
+        <h1>{{ kull.titel }} <span>{{ kull.ar }}</span></h1>
+        {% for t in kull.text %}<p class="{% if forloop.first %}ingress{% else %}smal{% endif %}">{{ t }}</p>
+        {% endfor %}
+    </header>
+
+    <section class="bredd">
+        <h2>{% if kull.kattungar.size == 1 %}Kattungen{% else %}Kattungarna{% endif %}</h2>
+        <ul class="katter">
+        {% for k in kull.kattungar %}
+            <li>
+                {% if k.bild %}{% include bild.html fil=k.bild alt=k.namn %}{% endif %}
+                <h3>{{ k.namn }}{% if k.status %} <span class="status">{{ k.status }}</span>{% endif %}</h3>
+                <p><a href="{{ k.stamtavla }}">Stamtavla {{ k.stamnamn }}</a></p>
+            </li>
+        {% endfor %}
+        </ul>
+    </section>
+
+    <section class="bredd">
+        <h2>Föräldrarna</h2>
+        <ul class="katter">
+        {% for f in kull.foraldrar %}
+            <li>
+                {% include bild.html fil=f.bild alt=f.namn %}
+                <h3>{{ f.namn }} <span>{{ f.roll }}</span></h3>
+                <p><a href="{{ f.stamtavla }}">Stamtavla {{ f.stamnamn }}</a></p>
+            </li>
+        {% endfor %}
+        </ul>
+    </section>
+
+    <section class="bredd">
+        <h2>Fotogalleri</h2>
+        <div class="galleri">
+        {% for b in kull.bilder %}{% assign alt = b.titel | default: b.alt | default: b.text | default: kull.titel %}
+            <figure>
+                <a href="/assets/images/w1600/{{ b.fil }}.webp">{% include bild.html fil=b.fil alt=alt %}</a>
+                {% if b.titel or b.text %}<figcaption>{% if b.titel %}<strong>{{ b.titel }}</strong>{% endif %}{% if b.text %} {{ b.text }}{% endif %}</figcaption>{% endif %}
+            </figure>
+        {% endfor %}
+        </div>
+    </section>
+
+    <section class="bredd">
+        <h2>Fler kullar</h2>
+        {% include kullkort.html utom=kull.id %}
+    </section>
+</article>
+<script src="/assets/js/gallery.js" defer></script>

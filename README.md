@@ -4,9 +4,10 @@ Small Jekyll-based website for the SE*Vassa klor Maine Coon cattery.
 
 ## What this repo contains
 
-- Jekyll site using the `minima` theme.
+- Jekyll site with its own layouts and CSS (`minima` is only a fallback theme).
 - Content pages: `index.html`, `kittens.md`, `kopa_katt.md`, `maine_coon.md`, `contact.md`.
-- Templates: `_layouts/default.html`, `_includes/header.html`, `_includes/footer.html`.
+- Templates: `_layouts/` (`default`, `page`, `kull`) and `_includes/`.
+- Litter data: `_data/kullar.yml`.
 - Static assets under `assets/` (CSS, images, kitten gallery images).
 - Gems managed via `Gemfile` (`jekyll`, `minima`, `webrick`, `jekyll-sitemap`).
 - `CNAME` indicates a custom domain for GitHub Pages deployment.
@@ -51,9 +52,12 @@ bundle exec jekyll serve --livereload
 
 Open `http://127.0.0.1:4000` in your browser.
 
-## Notes & recommendations
+## Uppdatera innehållet
 
-- The site currently hard-codes production domain and some absolute image URLs in `_layouts/default.html`. Consider moving `url` and other site-specific values into `_config.yml` and reference them with Liquid (`{{ site.url }}`) so the site is portable between local builds and production.
+- **Läget** ("Just nu har vi inga kattungar till salu"): `laget` i `_config.yml`. Visas på startsidan, Kattungar, Köpa och Kontakt.
+- **E-postadress:** `email` i `_config.yml`.
+- **Kattungar, status och bilder:** `_data/kullar.yml`. Sätt till exempel `status: Tingad`.
+- **Ny kull:** lägg bilderna i `assets/images/kittens-NN/`, kör `bin/bilder.sh` (kräver ImageMagick), lägg till ett block överst i `_data/kullar.yml` och kopiera `kittens-03.md` med nytt kull-id, titel och adress.
 
 ## Deploy / GitHub Pages
 

@@ -1,0 +1,9 @@
+<ul class="kort-rad">
+{% for k in site.data.kullar %}{% unless k.id == include.utom %}
+    <li><a class="kort" href="/{{ k.id }}.html">
+        {% include bild.html fil=k.omslag alt="" %}
+        <h3>{{ k.titel }} <span>{{ k.ar }}</span></h3>
+        <p>{{ k.kort }}</p>
+    </a></li>
+{% endunless %}{% endfor %}
+</ul>

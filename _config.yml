@@ -1,11 +1,14 @@
 
 title: Vassa Klor
-description: Maine Coon-uppfödning
+description: Liten registrerad Maine Coon-uppfödning i Södertälje. Friska, trygga och sociala kattungar som växer upp i familjen.
+# Visas på startsidan, Kattungar, Köpa och Kontakt. Ändra här när läget ändras.
+laget: "Just nu har vi inga kattungar till salu."
 baseurl: "" # Leave empty for localhost
+email: "info@vassaklor.se"
 url: "https://vassaklor.se" # Set production URL (override or leave empty for localhost)
 # Site images / social preview
 logo: "/assets/images/vassaklor-logo2-bow.svg"
-og_image: "/assets/images/vassaklor-logo2-bow.svg"
+og_image: "/assets/images/delning.jpg"
 markdown: kramdown
 theme: minima
 plugins:
@@ -13,3 +16,10 @@ plugins:
   - jekyll-feed
 include:
   - assets
+exclude:
+  - bin
+  - vendor
+  - node_modules
+  - Gemfile
+  - Gemfile.lock
+  - README.md

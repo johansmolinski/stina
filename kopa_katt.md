@@ -3,21 +3,21 @@ layout: page
 title: "Köp en Maine Coon-kattunge i Södertälje"
 permalink: /kopa-kattunge.html
 ---
-<!--
-Just nu har vi inga kattungar till salu. Vi har inga planerade kullar, men kom gärna tillbaka i början av 2026, för då kan läget vara annorlunda.
--->
+<p class="laget">{{ site.laget }}</p>
+
+Hör gärna av dig om du är intresserad av en framtida kull.
+
+{% include bild.html fil="kittens-01/kitten-3" alt="Vivaldi och Bach ur vår första kull" sizes="(min-width: 46rem) 42rem, 100vw" direkt=true %}
 
 Att köpa en katt är ett stort beslut. Priset ni betalar vid inköp är den lilla delen av totalkostnaden, så en god ekonomi är en förutsättning. Ni måste vara redo att ta hand om katten under hela dens livstid, som i bästa fall kan vara uppåt 20 år. Katten vill ha sällskap så stor del av dagen som möjligt. Den vill stimuleras med lek, särskilt i unga år, men även gamla katter vill vara nära och tycker ofta om att leka. Kärlek är vad katten behöver allra mest, och kärlek är vad katten då kommer att ge tillbaka, i många fantastiska år tillsammans med er familj.
 
 När ni kommer på besök och tingar en katt ser vi gärna att hela familjen är med. På samma sätt som ni behöver känna att det klickar mellan er och katten vill även vi känna att ni är rätt familj.
 
-👉 Här är en [länk till Royal Canins guide med bra tips inför att skaffa en kattunge](https://www.royalcanin.com/se/cats/kitten/preparing-for-your-kittens-arrival).
+Här är en [länk till Royal Canins guide med bra tips inför att skaffa en kattunge](https://www.royalcanin.com/se/cats/kitten/preparing-for-your-kittens-arrival).
 
-<!--
--->
-Besök vår annons genom att klicka på knappen nedan. Skriv till oss via den annonsen, gärna med en presentation av er och vad ni kan erbjuda för hem och förutsättningar för kattungen.
+Mejla oss gärna med en presentation av er och vad ni kan erbjuda för hem och förutsättningar för kattungen.
 
-<a href="https://www.blocket.se/recommerce/forsale/item/21299928" class="btn">Annons på Blocket</a>
+<a href="mailto:{{ site.email }}" class="btn">Mejla oss</a>
 
 ## Om katteriet SE*Vassa klor
 

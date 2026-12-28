@@ -1,11 +1,13 @@
-
-<header>
-    <nav>
-        <ul>
-            <li><a href="/"><img src="/assets/images/vassaklor-logo2-w.svg" alt="Vassa klor" style="height:2.2rem;"></a></li>
-            <li><a href="/kull-3.html">Kattungar</a></li>
-            <li><a href="/kopa-kattunge.html">Köpa</a></li>
-            <li><a href="/maine-coon.html">Maine Coon</a></li>
-        </ul>
-    </nav>
+<header class="topp">
+    <div class="bredd topp-rad">
+        <a class="marke" href="/"><img src="/assets/images/vassaklor-logo2.svg" alt="" width="44" height="44"><span>Vassa klor</span></a>
+        <nav aria-label="Huvudmeny">
+            <ul>
+                <li><a href="/kattungar.html"{% if page.url contains 'kattungar' or page.layout == 'kull' %} aria-current="page"{% endif %}>Kattungar</a></li>
+                <li><a href="/kopa-kattunge.html"{% if page.url contains 'kopa' %} aria-current="page"{% endif %}>Köpa</a></li>
+                <li><a href="/maine-coon.html"{% if page.url contains 'maine-coon' %} aria-current="page"{% endif %}>Maine Coon</a></li>
+                <li><a href="/contact.html"{% if page.url contains 'contact' %} aria-current="page"{% endif %}>Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
 </header>
