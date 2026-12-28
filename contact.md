@@ -2,6 +2,7 @@
 layout: page
 title: Kontakt
 permalink: /contact.html
+foto: kittens-02/atari-02
 ---
 
 <p class="laget">{{ site.laget }}</p>

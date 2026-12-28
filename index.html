@@ -3,41 +3,36 @@ layout: default
 title: Maine Coon-uppfödning i Södertälje
 ---
 <section class="hero">
-    <div class="hero-text">
-        <h1>Maine Coon från Vassa klor</h1>
-        <p class="ingress">Vi är en liten registrerad uppfödning i Södertälje. Våra kattungar växer upp som en del av familjen, med mycket kärlek, lek och omtanke från första stund.</p>
+    {% include hero.html fil="kittens-03/kitten-17" alt="Stina, röd och vit Maine Coon-hona, i profil" %}
+    <div class="bredd hero-text">
+        <h1>Vassa klor</h1>
+        <p class="ingress">Mjuka tassar. En liten, registrerad Maine Coon-uppfödning i Södertälje, där kattungarna växer upp som en del av familjen.</p>
         <p class="knappar"><a class="btn" href="/kattungar.html">Se våra kattungar</a> <a class="btn btn-ljus" href="/kopa-kattunge.html">Köpa kattunge</a></p>
-        <p class="laget">{{ site.laget }}</p>
     </div>
-    <figure class="hero-bild">
-        {% include bild.html fil="kittens-03/kitten-17" alt="Stina, röd och vit Maine Coon-hona, i profil" sizes="(min-width: 60rem) 58vw, 100vw" direkt=true %}
-        <figcaption>Stina, mor till alla våra kullar</figcaption>
-    </figure>
 </section>
 
 <section class="bredd">
-    <h2>Våra kullar</h2>
+    <div class="rubrikrad">
+        <h2>Våra kullar</h2>
+        <p class="laget">{{ site.laget }}</p>
+    </div>
     {% include kullkort.html %}
 </section>
 
 <section class="band">
-    <div class="bredd">
-        <h2>Våra avelskatter</h2>
-        <p class="smal">Både Stina och Sture är hälsotestade för HCM (hjärtsjukdom) och HD (höftledsdysplasi). Vi följer SVERAKs riktlinjer och hälsoprogrammet för Maine Coon.</p>
-        <ul class="katter katter-stora">
-            <li>
-                {% include bild.html fil="kittens-02/stina-01" alt="Stina" sizes="(min-width: 38rem) 50vw, 100vw" %}
-                <h3>Stina</h3>
-                <p>Flyttade in hos oss i augusti 2024. Med henne började katteriet.</p>
-                <p><a href="https://findus.sverak.se/Stambok/Visa/539053">Stamtavla SE*RockMi Teeling</a></p>
-            </li>
-            <li>
-                {% include bild.html fil="kittens-02/sture-01" alt="Sture" sizes="(min-width: 38rem) 50vw, 100vw" %}
-                <h3>Sture</h3>
-                <p>Kom som kattunge våren 2025 och är far till vår tredje kull.</p>
-                <p><a href="https://findus.sverak.se/Stambok/Visa/576631">Stamtavla SE*Hilbig'sTrazzel Winx Riven</a></p>
-            </li>
-        </ul>
+    <div class="bredd portratt">
+        <div class="portratt-text">
+            <h2>Stina och Sture</h2>
+            <p>Våra avelskatter är hälsotestade för HCM (hjärtsjukdom) och HD (höftledsdysplasi). Vi följer SVERAKs riktlinjer och hälsoprogrammet för Maine Coon.</p>
+        </div>
+        <figure>
+            {% include bild.html fil="kittens-01/kitten-7" alt="Stina" sizes="(min-width: 48rem) 40rem, 100vw" %}
+            <figcaption><strong>Stina</strong> Flyttade in hos oss i augusti 2024. Med henne började katteriet. <a href="https://findus.sverak.se/Stambok/Visa/539053">Stamtavla SE*RockMi Teeling</a></figcaption>
+        </figure>
+        <figure>
+            {% include bild.html fil="kittens-02/sture-01" alt="Sture" sizes="(min-width: 48rem) 40rem, 100vw" %}
+            <figcaption><strong>Sture</strong> Kom som kattunge våren 2025 och är far till vår tredje kull. <a href="https://findus.sverak.se/Stambok/Visa/576631">Stamtavla SE*Hilbig'sTrazzel Winx Riven</a></figcaption>
+        </figure>
     </div>
 </section>
 

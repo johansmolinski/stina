@@ -1,0 +1,31 @@
+# Var i sidled motivet finns när en bild beskärs (0% = vänster, 100% = höger).
+# Behövs bara när katten inte är mitt i bilden. Standard är 50%.
+kittens-01/kitten-3: 100%
+kittens-01/kitten-7: 25%
+kittens-01/kitten-10: 0%
+kittens-01/kitten-11: 80%
+kittens-01/kitten-13: 0%
+kittens-01/kitten-18: 0%
+kittens-02/atari-02: 100%
+kittens-02/atari-03: 85%
+kittens-02/atari-04: 95%
+kittens-02/atari-05: 80%
+kittens-02/atari-06: 80%
+kittens-02/atari-07: 25%
+kittens-02/atari-10: 100%
+kittens-02/atari-12: 5%
+kittens-02/atari-13: 25%
+kittens-02/atari-17: 10%
+kittens-02/atari-20: 0%
+kittens-02/atari-24: 80%
+kittens-02/atari-25: 85%
+kittens-02/atari-26: 80%
+kittens-02/sture-01: 30%
+kittens-03/kitten-06: 10%
+kittens-03/kitten-07: 25%
+kittens-03/kitten-17: 100%
+kittens-03/kitten-24: 0%
+kittens-03/kitten-27: 5%
+kittens-03/kitten-28: 5%
+kittens-03/kitten-37: 20%
+kittens-03/kitten-38: 90%

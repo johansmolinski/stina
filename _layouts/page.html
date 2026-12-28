@@ -2,11 +2,13 @@
 layout: default
 ---
 <article>
-    <header class="sidhuvud bredd">
-        <h1>{{ page.title }}</h1>
-        {% if page.ingress %}<p class="ingress">{{ page.ingress }}</p>{% endif %}
+    <header class="hero hero-liten">
+        {% include hero.html fil=page.foto alt="" %}
+        <div class="bredd hero-text">
+            <h1>{{ page.rubrik | default: page.title }}</h1>
+        </div>
     </header>
-    <div class="bredd{% unless page.bred %} text{% endunless %}">
+    <div class="{% if page.bred %}bredd{% else %}text{% endif %} innehall">
         {{ content }}
     </div>
 </article>

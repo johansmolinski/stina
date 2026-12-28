@@ -2,12 +2,13 @@
 layout: page
 title: "Köp en Maine Coon-kattunge i Södertälje"
 permalink: /kopa-kattunge.html
+rubrik: Köpa kattunge hos oss
+foto: kittens-01/kitten-3
+foto_stil: lyft
 ---
 <p class="laget">{{ site.laget }}</p>
 
 Hör gärna av dig om du är intresserad av en framtida kull.
-
-{% include bild.html fil="kittens-01/kitten-3" alt="Vivaldi och Bach ur vår första kull" sizes="(min-width: 46rem) 42rem, 100vw" direkt=true %}
 
 Att köpa en katt är ett stort beslut. Priset ni betalar vid inköp är den lilla delen av totalkostnaden, så en god ekonomi är en förutsättning. Ni måste vara redo att ta hand om katten under hela dens livstid, som i bästa fall kan vara uppåt 20 år. Katten vill ha sällskap så stor del av dagen som möjligt. Den vill stimuleras med lek, särskilt i unga år, men även gamla katter vill vara nära och tycker ofta om att leka. Kärlek är vad katten behöver allra mest, och kärlek är vad katten då kommer att ge tillbaka, i många fantastiska år tillsammans med er familj.
 
@@ -18,6 +19,11 @@ Här är en [länk till Royal Canins guide med bra tips inför att skaffa en kat
 Mejla oss gärna med en presentation av er och vad ni kan erbjuda för hem och förutsättningar för kattungen.
 
 <a href="mailto:{{ site.email }}" class="btn">Mejla oss</a>
+
+<div class="par">
+<figure>{% include bild.html fil="kittens-02/stina-01" alt="Stina" sizes="(min-width: 48rem) 32rem, 100vw" %}</figure>
+<figure>{% include bild.html fil="kittens-02/atari-01" alt="Stina tvättar Atari" sizes="(min-width: 48rem) 32rem, 100vw" %}</figure>
+</div>
 
 ## Om katteriet SE*Vassa klor
 

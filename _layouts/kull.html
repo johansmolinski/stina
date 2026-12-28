@@ -3,12 +3,17 @@ layout: default
 ---
 {% assign kull = site.data.kullar | where: "id", page.kull | first %}
 <article>
-    <header class="sidhuvud bredd">
-        <p class="tillbaka"><a href="/kattungar.html">Alla kullar</a></p>
-        <h1>{{ kull.titel }} <span>{{ kull.ar }}</span></h1>
-        {% for t in kull.text %}<p class="{% if forloop.first %}ingress{% else %}smal{% endif %}">{{ t }}</p>
-        {% endfor %}
+    <header class="omslag">
+        <div class="foto" style="view-transition-name: {{ kull.id }}">{% include bild.html fil=kull.omslag alt="" sizes="100vw" direkt=true %}</div>
+        <div class="bredd">
+            <h1>{{ kull.titel }} <span>{{ kull.ar }}</span></h1>
+        </div>
     </header>
+
+    <section class="bredd inledning">
+        {% for t in kull.text %}<p{% if forloop.first %} class="ingress"{% endif %}>{{ t }}</p>
+        {% endfor %}
+    </section>
 
     <section class="bredd">
         <h2>{% if kull.kattungar.size == 1 %}Kattungen{% else %}Kattungarna{% endif %}</h2>
@@ -25,7 +30,7 @@ layout: default
 
     <section class="bredd">
         <h2>Föräldrarna</h2>
-        <ul class="katter">
+        <ul class="katter katter-par">
         {% for f in kull.foraldrar %}
             <li>
                 {% include bild.html fil=f.bild alt=f.namn %}
@@ -39,10 +44,10 @@ layout: default
     <section class="bredd">
         <h2>Fotogalleri</h2>
         <div class="galleri">
-        {% for b in kull.bilder %}{% assign alt = b.titel | default: b.alt | default: b.text | default: kull.titel %}
+        {% for b in kull.bilder %}{% assign rest = forloop.index0 | modulo: 9 %}{% if rest == 0 or rest == 5 %}{% assign bredd = "(min-width: 48rem) 38rem, 100vw" %}{% else %}{% assign bredd = "(min-width: 48rem) 19rem, 50vw" %}{% endif %}{% assign alt = b.titel | default: b.alt | default: b.text | default: kull.titel %}
             <figure>
-                <a href="/assets/images/w1600/{{ b.fil }}.webp">{% include bild.html fil=b.fil alt=alt %}</a>
-                {% if b.titel or b.text %}<figcaption>{% if b.titel %}<strong>{{ b.titel }}</strong>{% endif %}{% if b.text %} {{ b.text }}{% endif %}</figcaption>{% endif %}
+                <a href="/assets/images/w1600/{{ b.fil }}.webp">{% include bild.html fil=b.fil alt=alt sizes=bredd %}</a>
+                {% if b.titel or b.text %}<figcaption>{% if b.titel %}<strong>{{ b.titel }}</strong>{% if b.text %} <span>{{ b.text }}</span>{% endif %}{% else %}{{ b.text }}{% endif %}</figcaption>{% endif %}
             </figure>
         {% endfor %}
         </div>

@@ -57,6 +57,7 @@ Open `http://127.0.0.1:4000` in your browser.
 - **Läget** ("Just nu har vi inga kattungar till salu"): `laget` i `_config.yml`. Visas på startsidan, Kattungar, Köpa och Kontakt.
 - **E-postadress:** `email` i `_config.yml`.
 - **Kattungar, status och bilder:** `_data/kullar.yml`. Sätt till exempel `status: Tingad`.
+- **Beskärning:** om en katt hamnar utanför bild i en ruta, ange var den finns i `_data/fokus.yml`.
 - **Ny kull:** lägg bilderna i `assets/images/kittens-NN/`, kör `bin/bilder.sh` (kräver ImageMagick), lägg till ett block överst i `_data/kullar.yml` och kopiera `kittens-03.md` med nytt kull-id, titel och adress.
 
 ## Deploy / GitHub Pages

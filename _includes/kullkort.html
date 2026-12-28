@@ -1,9 +1,11 @@
-<ul class="kort-rad">
+<ul class="kullar{% if include.utom %} kullar-jamna{% endif %}">
 {% for k in site.data.kullar %}{% unless k.id == include.utom %}
-    <li><a class="kort" href="/{{ k.id }}.html">
-        {% include bild.html fil=k.omslag alt="" %}
-        <h3>{{ k.titel }} <span>{{ k.ar }}</span></h3>
-        <p>{{ k.kort }}</p>
+    <li><a href="/{{ k.id }}.html">
+        <div class="foto" style="view-transition-name: {{ k.id }}">{% include bild.html fil=k.omslag alt="" sizes="(min-width: 48rem) 50rem, 100vw" %}</div>
+        <div class="kull-text">
+            <h3>{{ k.titel }} <span>{{ k.ar }}</span></h3>
+            <p>{{ k.kort }}</p>
+        </div>
     </a></li>
 {% endunless %}{% endfor %}
 </ul>

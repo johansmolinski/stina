@@ -2,15 +2,21 @@
 layout: page
 title: "Maine Coon – den stora, kärleksfulla jätten"
 permalink: /maine-coon.html
+rubrik: Den stora, kärleksfulla jätten
+foto: kittens-01/kitten-13
+foto_stil: spegel
 ---
-
-{% include bild.html fil="kittens-02/sture-01" alt="Sture, en silvertabby Maine Coon-hane med yvig svans" sizes="(min-width: 46rem) 42rem, 100vw" direkt=true %}
 
 Maine Coon är en av världens största tamkattraser, känd för sitt imponerande utseende och sitt vänliga temperament. Med sina långa, yviga svansar, stora öron – ofta med tofsar – och sin halvlånga päls med tät underull och längre täckhår är de både ståtliga och charmiga. Pälsen är anpassad för att skydda mot kyla och fukt, något som speglar rasens ursprung i det hårda klimatet i nordöstra USA.
 
 ## Temperament
 
 Trots sitt mäktiga utseende är Maine Coon en mild och kärleksfull katt. De är ofta sociala och tycker om att vara nära sina människor, men utan att vara påträngande. Deras nyfikna och lekfulla personlighet gör dem till underbara följeslagare – särskilt i familjer med barn eller andra djur.
+
+<div class="par">
+<figure>{% include bild.html fil="kittens-01/kitten-7" alt="Stina" sizes="(min-width: 48rem) 32rem, 100vw" %}</figure>
+<figure>{% include bild.html fil="kittens-02/jacon-02" alt="Jacon, far till våra två första kullar" sizes="(min-width: 48rem) 32rem, 100vw" %}</figure>
+</div>
 
 ## Intelligens
 
