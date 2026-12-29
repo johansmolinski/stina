@@ -21,7 +21,7 @@ De är också nyfikna och lär sig snabbt. Många plaskar gärna i vatten, och e
 
 <div class="par">
 <figure>{% include bild.html fil="kittens-01/kitten-7" alt="Stina" sizes="(min-width: 48rem) 32rem, 100vw" %}</figure>
-<figure>{% include bild.html fil="kittens-02/jacon-02" alt="Jacon, far till våra två första kullar" sizes="(min-width: 48rem) 32rem, 100vw" %}</figure>
+<figure>{% include bild.html fil="kittens-02/sture-01" alt="Sture, vår avelshane" sizes="(min-width: 48rem) 32rem, 100vw" %}</figure>
 </div>
 
 ## Skötsel
