@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Kontakt
-permalink: /contact.html
+permalink: /kontakt.html
 foto: kittens-02/atari-02
 ---
 

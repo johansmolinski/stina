@@ -5,7 +5,7 @@ Small Jekyll-based website for the SE*Vassa klor Maine Coon cattery.
 ## What this repo contains
 
 - Jekyll site with its own layouts and CSS (`minima` is only a fallback theme).
-- Content pages: `index.html`, `kittens.md`, `kopa_katt.md`, `om-oss.md`, `maine_coon.md`, `contact.md`.
+- Content pages: `index.html`, `kittens.md`, `kopa_katt.md`, `om-oss.md`, `maine_coon.md`, `kontakt.md`.
 - Templates: `_layouts/` (`default`, `page`, `kull`) and `_includes/`.
 - Litter data: `_data/kullar.yml`.
 - Static assets under `assets/` (CSS, images, kitten gallery images).

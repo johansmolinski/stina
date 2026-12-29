@@ -11,7 +11,7 @@ foto_stil: lyft
 
 Är du intresserad av en framtida kull? Skriv till oss och berätta lite om dig: vilka som bor hemma, om du har andra djur och hur vardagen skulle se ut för en kattunge.
 
-<a href="/contact.html" class="btn">Skriv till oss</a>
+<a href="/kontakt.html" class="btn">Skriv till oss</a>
 
 ## Innan du bestämmer dig
 
