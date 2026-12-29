@@ -11,8 +11,11 @@
         <label for="webbplats">Lämna tomt</label>
         <input id="webbplats" name="webbplats" type="text" tabindex="-1" autocomplete="off">
     </div>
-    <p class="finstilt">Vi använder dina uppgifter bara för att svara dig.</p>
+    <div class="cf-turnstile" data-sitekey="{{ site.turnstile }}" data-action="kontakt" data-language="sv" data-theme="light" data-size="flexible"></div>
+    <noscript><p class="svar-fel">Formuläret behöver JavaScript för att kunna skickas.</p></noscript>
+    <p class="finstilt">Vi använder dina uppgifter bara för att svara dig. Formuläret skyddas mot robotar av Cloudflare Turnstile, se <a href="https://www.cloudflare.com/turnstile-privacy-policy/">hur de hanterar uppgifter</a>.</p>
     <button class="btn" type="submit">Skicka</button>
     <p class="svar" role="status"></p>
 </form>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="{{ '/assets/js/formular.js' | relative_url }}" defer></script>

@@ -243,6 +243,7 @@ h3 .status { display: inline-block; vertical-align: 0.35em; font: 600 0.85rem sy
 .formular .btn:disabled { opacity: 0.6; cursor: wait; }
 .formular .falla { position: absolute; left: -999rem; }
 .formular .finstilt { font-size: 0.9rem; color: var(--dov); margin: 0.6rem 0 0; }
+.formular .cf-turnstile { margin-top: 0.8rem; min-height: 65px; }
 .formular .svar { margin: 0.8rem 0 0; font-weight: 600; }
 .formular .svar:empty { display: none; }
 .svar-ok { color: hsl(140 55% 25%); }

@@ -1,4 +1,4 @@
-// Skickar kontaktformuläret utan att lämna sidan. Utan JavaScript skickas det som vanligt.
+// Skickar kontaktformuläret utan att lämna sidan.
 document.querySelectorAll('.formular').forEach((form) => {
     const svar = form.querySelector('.svar');
     const knapp = form.querySelector('button');
@@ -14,6 +14,7 @@ document.querySelectorAll('.formular').forEach((form) => {
                 headers: { Accept: 'application/json' },
                 body: new URLSearchParams(new FormData(form)),
             });
+            window.turnstile?.reset(); // koden från robotkontrollen gäller bara en gång
             if (r.ok) {
                 form.reset();
                 svar.classList.add('svar-ok');

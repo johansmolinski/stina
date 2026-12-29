@@ -5,6 +5,7 @@ Parameters:
   Till: { Type: String, NoEcho: true, Description: Brevlada dar mejlet hamnar }
   Studsar: { Type: String, NoEcho: true, Description: Adress for studsar (verifierad i SES) }
   StudsDoman: { Type: String, Description: Doman i SES for studsadressen }
+  Turnstile: { Type: String, NoEcho: true, Default: "", Description: Hemlig nyckel for Cloudflare Turnstile (tom = ingen kontroll) }
   Avsandare: { Type: String, Default: formular@vassaklor.se }
   Ursprung: { Type: CommaDelimitedList, Default: "https://vassaklor.se,https://www.vassaklor.se" }
 Resources:
@@ -55,13 +56,16 @@ Resources:
           STUDSAR: !Ref Studsar
           AVSANDARE: !Ref Avsandare
           TABELL: !Ref Raknare
+          TURNSTILE: !Ref Turnstile
           URSPRUNG: !Join [",", !Ref Ursprung]
       Code:
         ZipFile: |
           import base64, hashlib, json, os, re, time
           from email.headerregistry import Address
           from email.message import EmailMessage
-          from urllib.parse import parse_qs
+          from urllib.error import HTTPError
+          from urllib.parse import parse_qs, urlencode
+          from urllib.request import urlopen
           import boto3
           E = os.environ
           URSPRUNG = E['URSPRUNG'].split(',')
@@ -75,6 +79,23 @@ Resources:
                   UpdateExpression='ADD antal :ett SET slut = :s', ReturnValues='UPDATED_NEW',
                   ExpressionAttributeValues={':ett': {'N': '1'}, ':s': {'N': str(nu + 2 * sek)}})
               return int(r['Attributes']['antal']['N']) > max_antal
+
+          def manniska(kod):
+              if not E.get('TURNSTILE'):
+                  return True
+              if not 0 < len(kod) <= 2048:
+                  return False
+              d = urlencode({'secret': E['TURNSTILE'], 'response': kod}).encode()
+              try:
+                  r = json.load(urlopen('https://challenges.cloudflare.com/turnstile/v0/siteverify', d, 5))
+              except Exception as x:
+                  # Släpp igenom om Cloudflare ligger nere, spärrarna nedan gäller ändå
+                  print('turnstile fel:', getattr(x, 'code', type(x).__name__))
+                  return not isinstance(x, HTTPError) or x.code >= 500
+              ok = r.get('success') and r.get('hostname') in [u.split('/')[2].split(':')[0] for u in URSPRUNG]
+              if not ok:
+                  print('robot:', r.get('error-codes'), r.get('hostname'))
+              return bool(ok)
 
           def hantera(e):
               h = e.get('headers', {})
@@ -101,6 +122,8 @@ Resources:
                   return 400, 'Skriv en rubrik.'
               if not 5 <= len(text) <= 5000:
                   return 400, 'Skriv ett meddelande på högst 5 000 tecken.'
+              if not manniska(f.get('cf-turnstile-response', '')):
+                  return 400, 'Bekräfta i rutan ovanför knappen att du är en människa och försök igen.'
               ip = hashlib.sha256((E['TABELL'] + e['requestContext']['http']['sourceIp']).encode()).hexdigest()[:24]
               if for_manga(ip, 5, 3600) or for_manga('alla', 100, 86400):
                   print('spärr')

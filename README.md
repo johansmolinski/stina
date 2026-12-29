@@ -83,4 +83,6 @@ aws cloudformation deploy --region eu-north-1 --stack-name vassaklor-kontakt \
   --template-file backend/kontakt.yaml --capabilities CAPABILITY_IAM
 ```
 
+Formuläret skyddas mot robotar av Cloudflare Turnstile. Den publika nyckeln står som `turnstile` i `_config.yml`. Den hemliga är parametern `Turnstile` i stacken och ska inte skrivas i repot. Är den tom görs ingen kontroll. Ligger Cloudflare nere släpps meddelanden igenom, men antalet är fortfarande begränsat.
+
 Mottagaren är en parameter i stacken och ska inte skrivas i repot, som är publikt. Tidigare parametervärden behålls när man kör kommandot ovan.
