@@ -14,29 +14,29 @@
   kattungar:
     - namn: Lisa
       stamnamn: "SE*Vassa klor Lisa"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/591627
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=074440D8-9034-4D4E-9837-2A8732DF8D49
       status: Såld
       bild: kittens-03/kitten-08
     - namn: Paula
       stamnamn: "SE*Vassa klor Paula"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/591628
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=906F4115-DAB3-4ABB-9374-71E324C20B68
       status: Såld
       bild: kittens-03/kitten-27
     - namn: Ramsy
       stamnamn: "SE*Vassa klor Ramsy"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/591625
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=F6F52367-8A15-4A34-ADCF-6A30ACD402DF
       status: Såld
       bild: kittens-03/kitten-03
   foraldrar:
     - namn: Stina
       roll: Mor
       stamnamn: "SE*RockMi Teeling"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/539053
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=90349C5B-551D-4831-998F-F1F1CDAF3070
       bild: kittens-03/kitten-17
     - namn: Sture
       roll: Far
       stamnamn: "SE*Hilbig'sTrazzel Winx Riven"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/576631
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=9F22BE8E-B1C5-44DF-8265-9B5324705E11
       bild: kittens-02/sture-01
   bilder:
     - fil: kittens-03/kitten-17
@@ -97,18 +97,18 @@
   kattungar:
     - namn: Atari
       stamnamn: "SE*Vassa klor Atari"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/584506
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=655E7792-B5E7-457E-A6EB-159171C399F0
       bild: kittens-02/atari-12
   foraldrar:
     - namn: Stina
       roll: Mor
       stamnamn: "SE*RockMi Teeling"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/539053
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=90349C5B-551D-4831-998F-F1F1CDAF3070
       bild: kittens-03/kitten-17
     - namn: Jacon
       roll: Far
       stamnamn: "Quiet Jacon off Afelio"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/558104
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=45C8E82F-84FF-430E-809B-861A450312E9
       bild: kittens-02/jacon-03
   bilder:
     - fil: kittens-02/atari-02
@@ -185,23 +185,23 @@
   kattungar:
     - namn: Vivaldi
       stamnamn: "SE*Vassa klor Vivaldi"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/571984
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=0DDE6F1D-16EF-40FB-B361-EFC6AF7D0985
     - namn: Chopin
       stamnamn: "SE*Vassa klor Chopin"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/571982
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=4B6F8EE9-B565-4795-86CB-13387F547452
     - namn: Bach
       stamnamn: "SE*Vassa klor Bach"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/571983
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=D5703819-1C01-458F-BCA4-B78CA2A99AAA
   foraldrar:
     - namn: Stina
       roll: Mor
       stamnamn: "SE*RockMi Teeling"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/539053
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=90349C5B-551D-4831-998F-F1F1CDAF3070
       bild: kittens-03/kitten-17
     - namn: Jacon
       roll: Far
       stamnamn: "Quiet Jacon off Afelio"
-      stamtavla: https://findus.sverak.se/Stambok/Visa/558104
+      stamtavla: https://stambok2.sverak.se/katt.php?levels=4&kattuid=45C8E82F-84FF-430E-809B-861A450312E9
       bild: kittens-02/jacon-03
   bilder:
     - fil: kittens-01/kitten-1
